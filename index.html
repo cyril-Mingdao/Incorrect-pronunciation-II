@@ -7,6 +7,8 @@
   獨立入口頁（只有按「開始遊戲」才進入）；頂欄標配3鈕（房子、全螢幕、QR code）＋回入口頁、拼音表、
   Bingo 切換、題目一覽、下載學思達講義（點了先預覽講義，再按「下載 PDF」）；
   題目、選項、作答計分、成績、查看詳情、口說 Bingo、鍵盤換題與舊版相同。
+  2026-12-08 v2：封面虛線改從頭腦拉出；移除封面「學思達講義」鈕（頂欄下載圖示保留）；
+  口說 Bingo 橫式左右滿版；Part1 Bingo「前年」臺羅統一為 Tsûn--nî。
   【引用來源】
   詞彙音檔來源：中華民國教育部《臺灣台語常用詞辭典》（https://sutian.moe.edu.tw/），著作權屬教育部（CC BY-NC-ND 2.5 TW）；
   播放程式為自製 snd-plus.js（https://cyril-mingdao.github.io/taigi-class-games/assets/snd-plus.js），只連結教育部官方錄音。
@@ -180,8 +182,8 @@ body[data-view="bingo"] .count,body[data-view="bingo"] .score,body[data-view="bi
 }
 
 /* ── 口說 Bingo ── */
-.bingo{display:grid;gap:var(--gap);padding:var(--gap);justify-content:center;
-  grid-template-columns:minmax(0,min(30cqw,460px)) auto;
+.bingo{display:grid;gap:var(--gap);padding:var(--gap);
+  grid-template-columns:minmax(0,clamp(240px,30cqw,560px)) minmax(0,1fr);
   grid-template-rows:minmax(0,1.3fr) auto minmax(0,1fr) auto;
   grid-template-areas:"cur grid" "draw grid" "called grid" "acts grid"}
 .b-head{grid-area:head;display:none}
@@ -198,7 +200,7 @@ body[data-view="bingo"] .count,body[data-view="bingo"] .score,body[data-view="bi
 .b-acts{grid-area:acts;display:flex;gap:var(--gap)}
 .b-acts .nav-btn,.b-draw{justify-content:center}
 .b-acts .nav-btn{flex:1 1 0}
-.b-grid{grid-area:grid;align-self:center;width:min(calc(100cqh - 2 * var(--gap)),calc(100cqw - min(30cqw,460px) - 3 * var(--gap)));aspect-ratio:1;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:clamp(4px,.8vmin,8px)}
+.b-grid{grid-area:grid;align-self:stretch;justify-self:stretch;min-width:0;min-height:0;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:clamp(4px,.8vmin,8px)}
 .cell{position:relative;display:grid;grid-template-rows:minmax(0,1.4fr) minmax(0,.8fr);padding:1.1em 6% 6%;border-radius:clamp(6px,1vmin,12px);background:var(--white);color:var(--black);border:2px solid var(--g1);cursor:pointer;min-width:0;min-height:0;font-size:clamp(9px,1.6cqh,16px);-webkit-tap-highlight-color:transparent;transition:background .2s ease,transform .15s ease}
 .cell:hover{border-color:var(--yellow)}
 .cell .n{position:absolute;top:.25em;left:.4em;font-weight:900;color:#C62828;line-height:1}
@@ -298,7 +300,6 @@ body[data-view="bingo"] .count,body[data-view="bingo"] .score,body[data-view="bi
         <p class="c-desc">聽力任務：選出<em>正確</em>的台羅拼音！<br>測驗你對台語發音的掌握能力。</p>
         <div class="c-actions">
           <button type="button" class="c-btn" id="startBtn">開始遊戲<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
-          <button type="button" class="c-btn ghost" id="coverDl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.6 3h2.8v8.6l3.2-3.2 2 2L12 17l-6.6-6.6 2-2 3.2 3.2zM4 18.5h16V21H4z"/></svg>學思達講義</button>
         </div>
         <div class="c-meta">共 25 題 ・ 聽發音選出正確拼音 ・ 答完有口說 Bingo<span class="kb"> ・ 鍵盤 ← → 換題</span></div>
       </div>
@@ -309,9 +310,9 @@ body[data-view="bingo"] .count,body[data-view="bingo"] .score,body[data-view="bi
           <rect x="92" y="118" width="196" height="112" rx="20" fill="#fff"/>
           <text x="190" y="196" text-anchor="middle" font-size="72" font-weight="900" fill="#111" letter-spacing="6">早頓</text>
           <text x="190" y="268" text-anchor="middle" font-size="22" font-weight="900" fill="#FFD400">欲按怎唸？</text>
-          <!-- 聲波 -->
-          <path class="flow" d="M362 236C392 220 392 182 386 160" fill="none" stroke="#FFD400" stroke-width="4" stroke-linecap="round"/>
-          <path class="flow" d="M362 250C392 266 392 290 386 306" fill="none" stroke="#FFD400" stroke-width="4" stroke-linecap="round"/>
+          <!-- 從頭腦拉出的虛線 -->
+          <path class="flow" d="M290 152C318 146 330 143 350 143" fill="none" stroke="#FFD400" stroke-width="4" stroke-linecap="round"/>
+          <path class="flow" d="M290 200C330 214 322 316 348 326" fill="none" stroke="#FFD400" stroke-width="4" stroke-linecap="round"/>
           <!-- 俗唸 ✗ -->
           <rect x="388" y="70" width="92" height="30" rx="8" fill="#2A2A2A"/>
           <text x="434" y="92" text-anchor="middle" font-size="19" font-weight="900" fill="#9a9a9a">俗唸</text>
@@ -800,7 +801,6 @@ $('pdfDl').addEventListener('click', () => {
 
 /* ===== 事件 ===== */
 $('startBtn').addEventListener('click', startQuiz);
-$('coverDl').addEventListener('click', openPreview);
 $('dlBtn').addEventListener('click', openPreview);
 $('pdfClose').addEventListener('click', () => closePanel(pdfv));
 $('homeBtn').addEventListener('click', () => { clearTimeout(doneTimer); setView('cover'); });
