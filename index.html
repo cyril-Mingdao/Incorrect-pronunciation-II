@@ -12,6 +12,7 @@
   2026-12-08 v3：封面重排——虛線從頭頂出發，左上連「正確」、右上連「俗唸」。
   2026-12-08 v4：頭殼內畫大腦（外暈呼吸效果），虛線改從大腦出發；字卡移到大腦下方。
   2026-12-08 v5：題目字卡縮小置於大腦正中央；移除「欲按怎唸？」。
+  2026-12-08 v6：人頭重畫（參考醫學插畫）：半透明側面頭像、黃色輪廓光、發光大腦（含小腦、腦紋）、脊髓神經。
   【引用來源】
   詞彙音檔來源：中華民國教育部《臺灣台語常用詞辭典》（https://sutian.moe.edu.tw/），著作權屬教育部（CC BY-NC-ND 2.5 TW）；
   播放程式為自製 snd-plus.js（https://cyril-mingdao.github.io/taigi-class-games/assets/snd-plus.js），只連結教育部官方錄音。
@@ -310,10 +311,16 @@ body[data-view="bingo"] .count,body[data-view="bingo"] .score,body[data-view="bi
       </div>
       <div class="c-art" aria-hidden="true">
         <svg viewBox="0 0 600 500" font-family="TaigiRare,tauhu-oo,'Noto Sans TC','Microsoft JhengHei',sans-serif">
-          <defs><filter id="brainGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+          <defs>
+            <filter id="brainGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+            <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+            <radialGradient id="hdBack"><stop offset="0" stop-color="#FFD400" stop-opacity=".22"/><stop offset="1" stop-color="#FFD400" stop-opacity="0"/></radialGradient>
+            <radialGradient id="hdFill" cx=".52" cy=".3" r=".75"><stop offset="0" stop-color="#4a3d0a" stop-opacity=".85"/><stop offset=".55" stop-color="#2A2A2A" stop-opacity=".85"/><stop offset="1" stop-color="#1a1a1a" stop-opacity=".9"/></radialGradient>
+            <radialGradient id="brFill" cx=".5" cy=".55" r=".65"><stop offset="0" stop-color="#FFF6C2"/><stop offset=".45" stop-color="#FFD400"/><stop offset="1" stop-color="#FF9F1C"/></radialGradient>
+            <linearGradient id="hdFade" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+            <mask id="hdMask" maskUnits="userSpaceOnUse" x="-60" y="-60" width="440" height="400"><rect x="-60" y="-60" width="440" height="392" fill="url(#hdFade)"/></mask>
+          </defs>
           <!-- 從大腦拉出的虛線：左上＝正確、右上＝俗唸 -->
-          <path class="flow" d="M304 216C304 160 168 166 162 124" fill="none" stroke="#FFD400" stroke-width="4" stroke-linecap="round"/>
-          <path class="flow" d="M304 216C304 160 432 166 438 124" fill="none" stroke="#FFD400" stroke-width="4" stroke-linecap="round"/>
           
           <!-- 正確 ✓（左上） -->
           <rect x="52" y="6" width="92" height="30" rx="8" fill="#FFD400"/>
@@ -332,16 +339,32 @@ body[data-view="bingo"] .count,body[data-view="bingo"] .score,body[data-view="bi
           <line x1="378" y1="83" x2="562" y2="83" stroke="#FF5252" stroke-width="4" stroke-linecap="round"/>
           <circle cx="332" cy="83" r="22" fill="#FF5252"/>
           <path d="M323 74l18 18M341 74l-18 18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-          <!-- 頭殼（側面） -->
-          <g transform="translate(140 158) scale(.82)">
-            <path d="M78 405V322C34 280 26 170 88 104 150 38 268 36 318 108c20 30 24 58 18 84l26 46c5 10 0 16-12 17l-12 2v26c0 22-17 30-38 28l-32-3v97" fill="none" stroke="#FFD400" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+          <!-- 人頭（側面，參考醫學插畫：半透明頭殼＋發光大腦＋脊髓神經） -->
+          <g transform="translate(150 168)">
+            <circle cx="160" cy="95" r="150" fill="url(#hdBack)"/>
+            <g mask="url(#hdMask)">
+            <path d="M70 330C72 290 60 262 50 236C20 190 15 110 55 65C95 15 190 5 240 45C262 62 272 90 272 112C274 124 280 130 282 138C284 150 296 165 300 178L290 184C286 188 284 190 286 196C290 200 288 206 284 208C288 212 286 218 280 222C282 236 272 248 256 250C236 252 222 250 214 262C206 290 208 310 212 330Z" fill="url(#hdFill)"/>
+            <path d="M70 330C72 290 60 262 50 236C20 190 15 110 55 65C95 15 190 5 240 45C262 62 272 90 272 112C274 124 280 130 282 138C284 150 296 165 300 178L290 184C286 188 284 190 286 196C290 200 288 206 284 208C288 212 286 218 280 222C282 236 272 248 256 250C236 252 222 250 214 262C206 290 208 310 212 330" fill="none" stroke="#FFD400" stroke-width="10" stroke-opacity=".35" filter="url(#softGlow)"/>
+            <path d="M70 330C72 290 60 262 50 236C20 190 15 110 55 65C95 15 190 5 240 45C262 62 272 90 272 112C274 124 280 130 282 138C284 150 296 165 300 178L290 184C286 188 284 190 286 196C290 200 288 206 284 208C288 212 286 218 280 222C282 236 272 248 256 250C236 252 222 250 214 262C206 290 208 310 212 330" fill="none" stroke="#FFD400" stroke-width="3.5" stroke-linejoin="round"/>
+            <!-- 脊髓與神經 -->
+            <g fill="none" stroke-linecap="round">
+              <path d="M150 140C150 175 142 200 132 228C122 258 116 292 112 330" stroke="#FFD400" stroke-width="16" stroke-opacity=".4" filter="url(#softGlow)"/>
+              <path d="M150 140C150 175 142 200 132 228C122 258 116 292 112 330" stroke="#FFF3B0" stroke-width="5"/>
+              <path d="M142 200C156 204 166 214 180 212M136 218C152 226 158 242 174 246M128 240C142 250 146 266 160 272M121 266C132 276 132 292 146 300M140 206C128 212 122 222 110 226M125 252C112 258 106 270 94 274" stroke="#FFE680" stroke-width="2" stroke-opacity=".85"/>
+            </g>
+            </g>
             <!-- 大腦＋外暈 -->
-            <path class="halo" d="M120 150C100 140 102 112 122 104C120 84 142 72 160 80C170 64 196 62 208 76C222 64 248 68 254 86C274 84 290 102 282 120C296 134 288 158 268 160C262 176 240 182 226 172C214 184 190 184 180 172C166 182 140 180 136 166C124 166 116 158 120 150Z" fill="#FFD400" stroke="#FFD400" stroke-width="18" stroke-linejoin="round" filter="url(#brainGlow)"/>
-            <path d="M120 150C100 140 102 112 122 104C120 84 142 72 160 80C170 64 196 62 208 76C222 64 248 68 254 86C274 84 290 102 282 120C296 134 288 158 268 160C262 176 240 182 226 172C214 184 190 184 180 172C166 182 140 180 136 166C124 166 116 158 120 150Z" fill="#FFD400" stroke="#111" stroke-width="3"/>
-            <path d="M204 70C196 96 210 118 200 140C192 160 206 170 202 180M150 98C166 108 160 126 178 132M138 142C156 138 160 152 174 158M250 96C236 110 244 126 226 132M266 140C250 140 244 152 230 158" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
-            <rect x="140" y="94" width="122" height="62" rx="14" fill="#fff" stroke="#111" stroke-width="3"/>
-            <text x="201" y="141" text-anchor="middle" font-size="44" font-weight="900" fill="#111" letter-spacing="3">早頓</text>
+            <path class="halo" d="M80 122C54 112 50 72 78 56C98 30 150 20 192 30C228 38 252 64 250 96C254 122 234 142 206 142C186 152 160 148 146 142C124 152 98 144 80 122Z" fill="#FFD400" stroke="#FFB300" stroke-width="22" stroke-linejoin="round" filter="url(#brainGlow)"/>
+            <ellipse cx="104" cy="140" rx="32" ry="17" fill="url(#brFill)" stroke="#8A5A00" stroke-width="2"/>
+            <path d="M84 136C96 132 112 132 126 138M86 146C98 143 112 144 124 148" fill="none" stroke="#8A5A00" stroke-width="1.6" stroke-opacity=".7"/>
+            <path d="M80 122C54 112 50 72 78 56C98 30 150 20 192 30C228 38 252 64 250 96C254 122 234 142 206 142C186 152 160 148 146 142C124 152 98 144 80 122Z" fill="url(#brFill)" stroke="#8A5A00" stroke-width="2.5"/>
+            <path d="M92 70C104 62 116 74 128 64C140 56 152 70 166 60C180 52 194 66 208 58M76 92C90 86 98 100 112 92M196 82C210 74 222 90 238 84M70 108C84 104 90 118 104 112M200 118C214 112 222 126 240 118M122 46C130 54 142 50 150 42M176 40C184 50 198 46 206 52M226 104C220 112 226 124 218 132M90 124C100 118 112 128 122 124" fill="none" stroke="#B87700" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".75"/>
+            <rect x="96" y="58" width="114" height="56" rx="12" fill="#fff" stroke="#111" stroke-width="3"/>
+            <text x="153" y="100" text-anchor="middle" font-size="40" font-weight="900" fill="#111" letter-spacing="3">早頓</text>
           </g>
+          <path class="flow" d="M300 196C304 160 168 166 162 124" fill="none" stroke="#FFD400" stroke-width="4" stroke-linecap="round"/>
+          <path class="flow" d="M300 196C304 160 432 166 438 124" fill="none" stroke="#FFD400" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="300" cy="196" r="6" fill="#FFF3B0"/>
         </svg>
       </div>
     </section>
