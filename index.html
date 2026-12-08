@@ -12,6 +12,7 @@
   2026-12-08 v3：封面重排——虛線從頭頂出發，左上連「正確」、右上連「俗唸」。
   2026-12-08 v4：頭殼內畫大腦（外暈呼吸效果），虛線改從大腦出發；字卡移到大腦下方。
   2026-12-08 v5：題目字卡縮小置於大腦正中央；移除「欲按怎唸？」。
+  2026-12-08 v8：Bingo 格子編號放大（約格高 1/4），後排看得到；抽題時大字標示號碼（已抽清單也帶號碼）。
   2026-12-08 v7：小腦改得較像（深橘色、密細橫紋）。
   2026-12-08 v6：人頭重畫（參考醫學插畫）：半透明側面頭像、黃色輪廓光、發光大腦（含小腦、腦紋）、脊髓神經。
   【引用來源】
@@ -196,6 +197,11 @@ body[data-view="bingo"] .count,body[data-view="bingo"] .score,body[data-view="bi
 .b-head{grid-area:head;display:none}
 .b-cur{grid-area:cur;position:relative;background:var(--white);color:var(--black);border-radius:var(--r);display:grid;grid-template-rows:minmax(0,1.6fr) minmax(0,.8fr);padding:calc(var(--gap) + 1.6em) var(--gap) calc(var(--gap) + 4px);overflow:hidden;min-height:0}
 .b-cur::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(6px,1.2vmin,12px);background:var(--yellow)}
+.b-cur{container-type:size;grid-template-columns:auto minmax(0,1fr)}
+.b-no{grid-column:1;grid-row:1/3;align-self:center;display:flex;flex-direction:column;align-items:center;line-height:.9;font-size:min(52cqh,22cqw);font-weight:900;color:#C62828;padding-right:.18em;margin-right:.18em;border-right:3px solid #E5E5E5}
+.b-no:empty{display:none}
+.b-no small{font-size:.3em;color:#111;margin-top:.15em}
+.b-cur .bx{grid-column:2}
 .b-cur .bx{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
 .b-cur .fit{font-weight:900;white-space:nowrap;line-height:1.1}
 .b-cur .roman .fit{font-weight:700;color:#444}
@@ -208,9 +214,10 @@ body[data-view="bingo"] .count,body[data-view="bingo"] .score,body[data-view="bi
 .b-acts .nav-btn,.b-draw{justify-content:center}
 .b-acts .nav-btn{flex:1 1 0}
 .b-grid{grid-area:grid;align-self:stretch;justify-self:stretch;min-width:0;min-height:0;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr));gap:clamp(4px,.8vmin,8px)}
-.cell{position:relative;display:grid;grid-template-rows:minmax(0,1.4fr) minmax(0,.8fr);padding:1.1em 6% 6%;border-radius:clamp(6px,1vmin,12px);background:var(--white);color:var(--black);border:2px solid var(--g1);cursor:pointer;min-width:0;min-height:0;font-size:clamp(9px,1.6cqh,16px);-webkit-tap-highlight-color:transparent;transition:background .2s ease,transform .15s ease}
+.cell{position:relative;display:grid;grid-template-rows:minmax(0,1.4fr) minmax(0,.8fr);container-type:size;padding:0 6% 5%;border-radius:clamp(6px,1vmin,12px);background:var(--white);color:var(--black);border:2px solid var(--g1);cursor:pointer;min-width:0;min-height:0;font-size:clamp(9px,1.6cqh,16px);-webkit-tap-highlight-color:transparent;transition:background .2s ease,transform .15s ease}
 .cell:hover{border-color:var(--yellow)}
-.cell .n{position:absolute;top:.25em;left:.4em;font-weight:900;color:#C62828;line-height:1}
+.cell .n{position:absolute;top:3cqh;left:4cqw;font-size:max(12px,min(24cqh,22cqw));font-weight:900;color:#C62828;line-height:1}
+.cell .w{margin-top:max(14px,26cqh)}
 .cell .bx{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
 .cell .w .fit{font-weight:900;white-space:nowrap;line-height:1.1}
 .cell .r .fit{white-space:nowrap;line-height:1.1;color:#555}
@@ -220,7 +227,7 @@ body[data-view="bingo"] .count,body[data-view="bingo"] .score,body[data-view="bi
   .bingo{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,15cqh) auto minmax(0,1fr) auto;
     grid-template-areas:"cur draw" "grid grid" "called called" "acts acts"}
   .b-draw{align-self:stretch}
-  .b-grid{justify-self:center;width:min(calc(100cqw - 2 * var(--gap)),60cqh)}
+  .b-grid{justify-self:center;width:min(calc(100cqw - 2 * var(--gap)),60cqh);aspect-ratio:1}
 }
 
 /* ── 全螢幕面板（題目一覽、查看詳情、拼音表、講義預覽） ── */
@@ -412,6 +419,7 @@ body[data-view="bingo"] .count,body[data-view="bingo"] .score,body[data-view="bi
     <section class="view bingo" id="v-bingo">
       <div class="b-cur">
         <span class="tag">目前抽出</span>
+        <div class="b-no" id="bingoCurrentNo" aria-live="polite"></div>
         <div class="bx"><span class="fit" id="bingoCurrentWord">—</span></div>
         <div class="bx roman"><span class="fit" id="bingoCurrentRoman"></span></div>
       </div>
@@ -729,6 +737,7 @@ function initBingo() {
   bingoCalledIdx = 0;
   $('bingoCurrentWord').textContent = '—';
   $('bingoCurrentRoman').textContent = '';
+  $('bingoCurrentNo').innerHTML = '';
   $('bingoCalledList').innerHTML = '';
   $('bingoDrawBtn').disabled = false;
   const grid = $('bingoGrid');
@@ -753,13 +762,15 @@ function toggleBingoCell(i) {
 }
 function bingoDraw() {
   if (bingoCalledIdx >= bingoBoard.length) { $('bingoDrawBtn').disabled = true; return; }
-  const item = bingoBoard[bingoDeck[bingoCalledIdx]];
+  const no = bingoDeck[bingoCalledIdx] + 1;
+  const item = bingoBoard[no - 1];
   bingoCalledIdx++;
+  $('bingoCurrentNo').innerHTML = `${no}<small>號</small>`;
   $('bingoCurrentWord').textContent = item.word;
   $('bingoCurrentRoman').textContent = item.roman;
   fitText($('bingoCurrentWord')); fitText($('bingoCurrentRoman'));
   const tag = document.createElement('span');
-  tag.textContent = item.word;
+  tag.textContent = `${no} ${item.word}`;
   const cl = $('bingoCalledList');
   cl.appendChild(tag); cl.scrollTop = cl.scrollHeight;
   if (bingoCalledIdx >= bingoBoard.length) $('bingoDrawBtn').disabled = true;
