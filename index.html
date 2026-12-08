@@ -10,6 +10,7 @@
   2026-12-08 v2：封面虛線改從頭腦拉出；移除封面「學思達講義」鈕（頂欄下載圖示保留）；
   口說 Bingo 橫式左右滿版；Part1 Bingo「前年」臺羅統一為 Tsûn--nî。
   2026-12-08 v3：封面重排——虛線從頭頂出發，左上連「正確」、右上連「俗唸」。
+  2026-12-08 v4：頭殼內畫大腦（外暈呼吸效果），虛線改從大腦出發；字卡移到大腦下方。
   【引用來源】
   詞彙音檔來源：中華民國教育部《臺灣台語常用詞辭典》（https://sutian.moe.edu.tw/），著作權屬教育部（CC BY-NC-ND 2.5 TW）；
   播放程式為自製 snd-plus.js（https://cyril-mingdao.github.io/taigi-class-games/assets/snd-plus.js），只連結教育部官方錄音。
@@ -115,7 +116,9 @@ body[data-view="bingo"] .count,body[data-view="bingo"] .score,body[data-view="bi
   .c-meta{white-space:normal}
   .c-meta .kb{display:none}
 }
-@media (prefers-reduced-motion:reduce){.flow,.pulse{animation:none}}
+.halo{opacity:.55;animation:halo 2.4s ease-in-out infinite}
+@keyframes halo{50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){.flow,.pulse,.halo{animation:none}}
 
 /* ── 測驗畫面：拼音表 ｜ 題目＋兩個選項 ── */
 .quiz{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--gap);padding:var(--gap);align-items:stretch}
@@ -306,10 +309,11 @@ body[data-view="bingo"] .count,body[data-view="bingo"] .score,body[data-view="bi
       </div>
       <div class="c-art" aria-hidden="true">
         <svg viewBox="0 0 600 500" font-family="TaigiRare,tauhu-oo,'Noto Sans TC','Microsoft JhengHei',sans-serif">
-          <!-- 從頭頂拉出的虛線：左上＝正確、右上＝俗唸 -->
-          <path class="flow" d="M303 202C303 158 168 164 162 124" fill="none" stroke="#FFD400" stroke-width="4" stroke-linecap="round"/>
-          <path class="flow" d="M303 202C303 158 432 164 438 124" fill="none" stroke="#FFD400" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="303" cy="202" r="7" fill="#FFD400"/>
+          <defs><filter id="brainGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+          <!-- 從大腦拉出的虛線：左上＝正確、右上＝俗唸 -->
+          <path class="flow" d="M304 216C304 160 168 166 162 124" fill="none" stroke="#FFD400" stroke-width="4" stroke-linecap="round"/>
+          <path class="flow" d="M304 216C304 160 432 166 438 124" fill="none" stroke="#FFD400" stroke-width="4" stroke-linecap="round"/>
+          
           <!-- 正確 ✓（左上） -->
           <rect x="52" y="6" width="92" height="30" rx="8" fill="#FFD400"/>
           <text x="98" y="28" text-anchor="middle" font-size="19" font-weight="900" fill="#111">正確</text>
@@ -330,9 +334,13 @@ body[data-view="bingo"] .count,body[data-view="bingo"] .score,body[data-view="bi
           <!-- 頭殼（側面） -->
           <g transform="translate(140 158) scale(.82)">
             <path d="M78 405V322C34 280 26 170 88 104 150 38 268 36 318 108c20 30 24 58 18 84l26 46c5 10 0 16-12 17l-12 2v26c0 22-17 30-38 28l-32-3v97" fill="none" stroke="#FFD400" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
-            <rect x="92" y="118" width="196" height="112" rx="20" fill="#fff"/>
-            <text x="190" y="196" text-anchor="middle" font-size="72" font-weight="900" fill="#111" letter-spacing="6">早頓</text>
-            <text x="190" y="268" text-anchor="middle" font-size="24" font-weight="900" fill="#FFD400">欲按怎唸？</text>
+            <!-- 大腦＋外暈 -->
+            <path class="halo" d="M120 150C100 140 102 112 122 104C120 84 142 72 160 80C170 64 196 62 208 76C222 64 248 68 254 86C274 84 290 102 282 120C296 134 288 158 268 160C262 176 240 182 226 172C214 184 190 184 180 172C166 182 140 180 136 166C124 166 116 158 120 150Z" fill="#FFD400" stroke="#FFD400" stroke-width="18" stroke-linejoin="round" filter="url(#brainGlow)"/>
+            <path d="M120 150C100 140 102 112 122 104C120 84 142 72 160 80C170 64 196 62 208 76C222 64 248 68 254 86C274 84 290 102 282 120C296 134 288 158 268 160C262 176 240 182 226 172C214 184 190 184 180 172C166 182 140 180 136 166C124 166 116 158 120 150Z" fill="#FFD400" stroke="#111" stroke-width="3"/>
+            <path d="M204 70C196 96 210 118 200 140C192 160 206 170 202 180M150 98C166 108 160 126 178 132M138 142C156 138 160 152 174 158M250 96C236 110 244 126 226 132M266 140C250 140 244 152 230 158" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+            <rect x="92" y="204" width="196" height="100" rx="20" fill="#fff"/>
+            <text x="190" y="276" text-anchor="middle" font-size="66" font-weight="900" fill="#111" letter-spacing="6">早頓</text>
+            <text x="190" y="338" text-anchor="middle" font-size="24" font-weight="900" fill="#FFD400">欲按怎唸？</text>
           </g>
         </svg>
       </div>
