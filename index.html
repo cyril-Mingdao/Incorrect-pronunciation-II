@@ -13,6 +13,7 @@
   2026-12-08 v4：頭殼內畫大腦（外暈呼吸效果），虛線改從大腦出發；字卡移到大腦下方。
   2026-12-08 v5：題目字卡縮小置於大腦正中央；移除「欲按怎唸？」。
   2026-12-08 v8：Bingo 格子編號放大（約格高 1/4），後排看得到；抽題時大字標示號碼（已抽清單也帶號碼）。
+  2026-12-16 v11：講義預覽一打開就是展開狀態，點講義可縮成兩頁總覽。
   2026-12-16 v10：學思達講義換成「個人」畫卡講義（A4 雙面兩頁，預覽可看兩頁）。
   2026-12-08 v7：小腦改得較像（深橘色、密細橫紋）。
   2026-12-08 v6：人頭重畫（參考醫學插畫）：半透明側面頭像、黃色輪廓光、發光大腦（含小腦、腦紋）、脊髓神經。
@@ -464,7 +465,7 @@ body[data-view="bingo"] .count,body[data-view="bingo"] .score,body[data-view="bi
       <button type="button" class="nav-btn" id="pdfDl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.6 3h2.8v8.6l3.2-3.2 2 2L12 17l-6.6-6.6 2-2 3.2 3.2zM4 18.5h16V21H4z"/></svg>下載 PDF</button>
       <button type="button" class="nav-btn ghost" id="pdfClose">關閉</button></div>
     <div class="pv-body" id="pvBody"><img alt="學思達個人講義第 1 頁預覽：頭殼內的俗唸 Part 2" width="1405" height="1988" data-src="handout.webp?v=13ede2b7"><img alt="學思達個人講義第 2 頁預覽：頭殼內的俗唸 Part 2" width="1405" height="1988" data-src="handout-2.webp?v=337dd80e"></div>
-    <div class="pv-note">點講義可放大／縮小 ・ 下載後請雙面列印</div>
+    <div class="pv-note">點講義可縮小／放大 ・ 下載後請雙面列印</div>
   </div>
   <div class="tip" id="tip" hidden></div>
 
@@ -831,8 +832,8 @@ document.querySelectorAll('.panel').forEach(p => p.addEventListener('click', e =
 const pdfv = $('pdfv'), pvImgs = document.querySelectorAll('#pvBody img'), tip = $('tip');
 function openPreview() {
   pvImgs.forEach(m => { if (!m.src) m.src = m.dataset.src; });
-  $('pvBody').classList.remove('zoom');
-  openPanel(pdfv);
+  $('pvBody').classList.add('zoom');            // 預設展開（老師 2026-12-16）；點講義才縮成兩頁總覽
+  openPanel(pdfv); $('pvBody').scrollTop = 0;
 }
 $('pvBody').addEventListener('click', e => { if (e.target.tagName === 'IMG') $('pvBody').classList.toggle('zoom'); });
 function say(t) { tip.textContent = t; tip.hidden = false; clearTimeout(say.t); say.t = setTimeout(() => { tip.hidden = true; }, 2600); }
